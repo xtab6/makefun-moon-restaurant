@@ -37,6 +37,9 @@ def main() -> int:
     if not (1 <= len(text) <= MAX_CHARS):
         print(f"entry is {len(text)} chars, outside 1..{MAX_CHARS}", file=sys.stderr)
         return 1
+    if "\n" in text or "\r" in text:
+        print("entry must be a single line, no embedded newline", file=sys.stderr)
+        return 1
     if text.count(".") != 1 or not text.endswith("."):
         print("entry must be exactly one sentence", file=sys.stderr)
         return 1
